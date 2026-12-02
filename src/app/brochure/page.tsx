@@ -1,7 +1,7 @@
 'use client';
 import { CheckCircle2, XCircle, Globe, Mail, MessageCircle, Printer, Zap, Search, Rocket, Clock, Laptop, Award, Star, FileText, Package, BarChart3, Sparkles, TrendingUp, Info, BookText, type LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { fetchPublicPlansClient, IA_VENTAS_ADDON_TEXTO, mergePricingPlans, PRICING_BASE_PLANS, type PricingBasePlan } from "@/lib/public-pricing";
+import { fetchPublicPlansClient, IA_VENTAS_ADDON_TEXTO, mergePricingPlans, PLUS_A_MEDIDA, PRICING_BASE_PLANS, PRICING_PLANES_EMPRESARIALES, type PricingBasePlan } from "@/lib/public-pricing";
 import AvisoAlzaPrecios from "@/app/components/AvisoAlzaPrecios";
 import { useEffect, useMemo, useState } from "react";
 
@@ -332,6 +332,88 @@ export default function BrochurePage() {
                   <p className="text-[9px] font-bold leading-tight text-gray-700">{a.t}</p>
                   <p className="mt-1 text-[13px] font-black text-gray-900">{a.v}</p>
                   <p className="text-[8px] text-gray-400">{a.u}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Page>
+
+      {/* PAGE — PLANES EMPRESARIALES */}
+      <Page>
+        <div className="flex h-full flex-col gap-5 p-[12mm]">
+          <div className="border-b border-gray-100 pb-5">
+            <p className="mb-1 text-[10px] font-black uppercase tracking-[0.25em] text-indigo-600">Krezka · Precios 2026</p>
+            <h2 className="text-[2rem] font-black leading-tight text-gray-900">Planes Empresariales</h2>
+            <p className="mt-1 text-sm text-gray-400">Tienda virtual avanzada, fidelización y venta a empresas · Comprobantes SUNAT ilimitados</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {PRICING_PLANES_EMPRESARIALES.map((p) => (
+              <div
+                key={p.id}
+                className={`flex flex-col rounded-[1.35rem] p-5 ${p.aMedida ? "bg-gradient-to-br from-[#6d5ce8] to-[#4b3fbe] text-white" : "border border-gray-200 bg-white"}`}
+              >
+                <span className={`inline-flex self-start rounded-full px-2.5 py-0.5 text-[7.5px] font-black uppercase tracking-wider ${p.aMedida ? "bg-white/15 text-white" : "border border-gray-200 text-gray-500"}`}>
+                  {p.badge}
+                </span>
+                <h3 className={`mt-2 text-[1.5rem] font-black leading-none ${p.aMedida ? "text-white" : "text-gray-900"}`}>{p.name}</h3>
+                <p className={`mt-1 text-[10px] ${p.aMedida ? "text-white/75" : "text-gray-500"}`}>{p.utility}</p>
+
+                {p.aMedida ? (
+                  <div className="mt-4">
+                    <span className="text-[2rem] font-black leading-none">A medida</span>
+                    <p className="mt-1 text-[9px] font-bold text-white/85">Precio según tu operación</p>
+                    <p className="text-[9px] text-white/70">Te cotizamos según tus usuarios, sedes y lo que necesites</p>
+                  </div>
+                ) : (
+                  <div className="mt-4">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-[2rem] font-black leading-none text-gray-950">S/ {p.monthly.toFixed(2)}</span>
+                      <span className="text-[9px] font-bold text-gray-400">+ IGV</span>
+                      <span className="text-[10px] font-semibold text-gray-400">/ mes</span>
+                    </div>
+                    <p className="mt-1 text-[9px] font-bold text-gray-600">1er pago: (S/ {p.monthly.toFixed(2)} + S/ 50 de instalación, pago único) + IGV</p>
+                    <p className="text-[9px] text-gray-500">Anual: S/ {p.annual.toFixed(2)} + IGV · 1 mes gratis · sin instalación</p>
+                  </div>
+                )}
+
+                <p className={`mt-4 text-[9.5px] leading-relaxed ${p.aMedida ? "text-white/80" : "text-gray-500"}`}>{p.tagline}</p>
+
+                <div className={`mt-3 rounded-xl px-3 py-2.5 ${p.aMedida ? "bg-white/10" : "border border-indigo-100 bg-indigo-50/60"}`}>
+                  <p className={`text-[8px] font-black uppercase tracking-widest ${p.aMedida ? "text-white/70" : "text-indigo-600"}`}>Ideal para</p>
+                  <p className={`mt-1 text-[9.5px] font-bold leading-relaxed ${p.aMedida ? "text-white" : "text-gray-700"}`}>{p.target}</p>
+                </div>
+
+                <div className="mt-4 flex-1 space-y-2">
+                  {p.highlights.map((m) => (
+                    <div key={m} className={`flex items-start gap-1.5 text-[10px] leading-snug ${p.aMedida ? "text-white/95" : "text-gray-700"}`}>
+                      <CheckCircle2 size={11} className={`mt-0.5 shrink-0 ${p.aMedida ? "text-white" : "text-emerald-500"}`} />{m}
+                    </div>
+                  ))}
+                </div>
+
+                <div className={`mt-4 rounded-full px-3 py-2 text-center text-[9.5px] font-black ${p.aMedida ? "bg-white text-[#4b3fbe]" : "bg-indigo-600 text-white"}`}>
+                  {p.aMedida ? "Solicitar cotización por WhatsApp" : "Elegir por WhatsApp"}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-[1.35rem] border border-indigo-100 bg-indigo-50/50 p-5">
+            <p className="text-[9px] font-black uppercase tracking-[0.22em] text-indigo-600">Empresarial Plus</p>
+            <h3 className="mt-1 text-[1.15rem] font-black text-gray-900">¿Por qué es a medida?</h3>
+            <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
+              Es el plan sin límites de usuarios ni sedes, así que su precio depende del tamaño de tu empresa y de lo que vayas a usar.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4">
+              {PLUS_A_MEDIDA.map((b, i) => (
+                <div key={b.titulo} className="flex gap-2.5">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-black text-white">{i + 1}</span>
+                  <div>
+                    <p className="text-[11px] font-black text-gray-900">{b.titulo}</p>
+                    <p className="mt-0.5 text-[9.5px] leading-relaxed text-gray-500">{b.texto}</p>
+                  </div>
                 </div>
               ))}
             </div>

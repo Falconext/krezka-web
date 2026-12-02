@@ -32,6 +32,8 @@ export type PricingBasePlan = {
   monthly: number;
   annual: number;
   regularMonthly: number;
+  /** Sin precio de lista: se cotiza según la operación del negocio y la web muestra "A medida". */
+  aMedida?: boolean;
   docs: string;
   description: string;
   badge: string;
@@ -167,7 +169,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
 ];
 
 // Planes superiores: se muestran en la sección de precios del home y en la
-// comparación de módulos. Los brochures y /sistemas siguen con los 3 base.
+// comparación de módulos. El brochure los lleva en una página propia.
 export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
   {
     id: "plan-empresarial",
@@ -203,6 +205,7 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
     monthly: 179.9,
     annual: 1978.9,
     regularMonthly: 224.88,
+    aMedida: true,
     description: "Todo incluido para captar, fidelizar y vender más.",
     badge: "Todo incluido",
     popular: false,
@@ -226,6 +229,26 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
 ];
 
 /** Los 5 planes en orden de precio. */
+/** Por qué Empresarial Plus no tiene precio de lista (portada, /empresarial y brochure). */
+export const PLUS_A_MEDIDA: { titulo: string; texto: string }[] = [
+  {
+    titulo: "Pagas según tu operación",
+    texto: "Cotizamos según tus usuarios, sedes y los módulos que vas a usar. No pagas por lo que no necesitas.",
+  },
+  {
+    titulo: "Diagnóstico antes de cotizar",
+    texto: "Revisamos cómo vendes, produces y despachas para armar el plan con lo que tu empresa sí usa.",
+  },
+  {
+    titulo: "Configurado a tu forma de trabajar",
+    texto: "Dejamos listos tus precios B2B, puntos, gift cards y producción según tu negocio.",
+  },
+  {
+    titulo: "Crece sin cambiar de plan",
+    texto: "Usuarios y sedes ilimitados: sumas locales y personal sin volver a migrar.",
+  },
+];
+
 export const PRICING_TODOS_LOS_PLANES: PricingBasePlan[] = [
   ...PRICING_BASE_PLANS,
   ...PRICING_PLANES_EMPRESARIALES,

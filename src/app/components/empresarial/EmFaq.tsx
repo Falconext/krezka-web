@@ -18,6 +18,10 @@ const preguntas = [
     r: 'Empresarial trae promociones, cupones, carritos recuperados, preventa y analítica. Plus suma precios B2B, puntos, gift cards, compras recurrentes, pago con tarjeta y usuarios y sedes ilimitados.',
   },
   {
+    p: '¿Cuánto cuesta Empresarial Plus?',
+    r: 'Se cotiza a medida. Como no tiene límite de usuarios ni de sedes, el precio depende del tamaño de tu empresa y de los módulos que vayas a usar. Escríbenos por WhatsApp y te enviamos tu cotización.',
+  },
+  {
     p: '¿Puedo empezar en Empresarial y subir a Plus después?',
     r: 'Sí. Cambias de plan cuando quieras y las funciones nuevas se activan en tu misma tienda, sin migrar nada.',
   },

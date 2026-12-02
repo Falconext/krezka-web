@@ -222,7 +222,7 @@ const ComparacionModulos = () => {
                 <div key={p.id} className="text-center">
                   <div className={`inline-flex flex-col items-center rounded-xl px-3 py-1.5 ${p.popular ? 'bg-gradient-to-br from-[#7b6af2] to-[#6c5ce7] text-white shadow-md shadow-[#6c5ce7]/25' : ''}`}>
                     <span className={`text-sm font-extrabold ${p.popular ? 'text-white' : 'text-slate-900'}`}>{p.name}</span>
-                    <span className={`text-[11px] ${p.popular ? 'text-white/80' : 'text-slate-400'}`}>S/ {p.monthly.toFixed(2)} + IGV/mes</span>
+                    <span className={`text-[11px] ${p.popular ? 'text-white/80' : 'text-slate-400'}`}>{p.aMedida ? 'A medida' : `S/ ${p.monthly.toFixed(2)} + IGV/mes`}</span>
                   </div>
                 </div>
               ))}
