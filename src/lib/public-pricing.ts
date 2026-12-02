@@ -32,6 +32,8 @@ export type PricingBasePlan = {
   monthly: number;
   annual: number;
   regularMonthly: number;
+  /** Sin precio de lista: se cotiza según la operación del negocio y la web muestra "A medida". */
+  aMedida?: boolean;
   docs: string;
   description: string;
   badge: string;
@@ -48,6 +50,16 @@ export type PricingBasePlan = {
   /** Funciones del plan según la base; sin API, la comparación usa sus valores locales. */
   features?: Record<string, boolean>;
 };
+
+/**
+ * Cómo es de verdad la integración con Shalom (portada, comparación y brochure).
+ * Shalom no ofrece una conexión oficial: no se promete disponibilidad que no depende de Krezka.
+ */
+export const AVISO_SHALOM =
+  "Shalom no ofrece una conexión oficial para sistemas como Krezka. Las guías se crean con tu propia cuenta de Shalom Pro a través de un proveedor externo, así que el servicio depende de la disponibilidad de Shalom: cuando ellos cambian o restringen el acceso, crear guías desde Krezka puede pausarse por horas o días.";
+
+export const AVISO_SHALOM_RESPALDO =
+  "Si eso pasa, tu venta y tu despacho quedan guardados, la guía se reintenta sola y te avisamos cuando sale. Si es urgente, la generas en la web de Shalom y registras el número de orden en Krezka.";
 
 export const PRICING_BASE_PLANS: PricingBasePlan[] = [
   {
@@ -151,7 +163,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
       "7 usuarios y hasta 3 sedes",
       "Kardex avanzado FEFO/FIFO con vencimientos y traslados entre sucursales",
       "Reviews y reseñas web con moderación",
-      "Shalom y Olva 100% automático: creas tus guías desde el sistema, sin registrar nada a mano y sin entrar a la web de Shalom ni de Olva",
+      "Shalom y Olva: creas tus guías desde el sistema con tu propia cuenta, sin registrar nada a mano (sujeto a la disponibilidad de cada courier)",
       "Contabilidad y dashboard financiero con rentabilidad exacta",
       "Asesor personal dedicado",
     ],
@@ -167,7 +179,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
 ];
 
 // Planes superiores: se muestran en la sección de precios del home y en la
-// comparación de módulos. Los brochures y /sistemas siguen con los 3 base.
+// comparación de módulos. El brochure los lleva en una página propia.
 export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
   {
     id: "plan-empresarial",
@@ -203,6 +215,7 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
     monthly: 179.9,
     annual: 1978.9,
     regularMonthly: 224.88,
+    aMedida: true,
     description: "Todo incluido para captar, fidelizar y vender más.",
     badge: "Todo incluido",
     popular: false,
@@ -226,6 +239,26 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
 ];
 
 /** Los 5 planes en orden de precio. */
+/** Por qué Empresarial Plus no tiene precio de lista (portada, /empresarial y brochure). */
+export const PLUS_A_MEDIDA: { titulo: string; texto: string }[] = [
+  {
+    titulo: "Pagas según tu operación",
+    texto: "Cotizamos según tus usuarios, sedes y los módulos que vas a usar. No pagas por lo que no necesitas.",
+  },
+  {
+    titulo: "Diagnóstico antes de cotizar",
+    texto: "Revisamos cómo vendes, produces y despachas para armar el plan con lo que tu empresa sí usa.",
+  },
+  {
+    titulo: "Configurado a tu forma de trabajar",
+    texto: "Dejamos listos tus precios B2B, puntos, gift cards y producción según tu negocio.",
+  },
+  {
+    titulo: "Crece sin cambiar de plan",
+    texto: "Usuarios y sedes ilimitados: sumas locales y personal sin volver a migrar.",
+  },
+];
+
 export const PRICING_TODOS_LOS_PLANES: PricingBasePlan[] = [
   ...PRICING_BASE_PLANS,
   ...PRICING_PLANES_EMPRESARIALES,

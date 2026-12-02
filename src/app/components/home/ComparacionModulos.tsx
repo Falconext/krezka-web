@@ -123,7 +123,7 @@ const ROWS: Row[] = [
   },
   { key: 'banners', label: 'Banners promocionales', category: 'Tienda', getValue: (p) => conFuncion(p, 'tieneBanners', CAP[p.id].banners) },
   { key: 'galeria', label: 'Galería de imágenes por producto', category: 'Tienda', getValue: (p) => conFuncion(p, 'tieneGaleria', CAP[p.id].galeria) },
-  { key: 'shalom', label: 'Shalom y Olva (envío a despacho)', category: 'Tienda', description: 'En Negocio registras tus envíos a mano; en Corporativo creas tus guías desde el sistema, sin entrar a la web de Shalom ni de Olva', getValue: (p) => conFuncion(p, 'tieneShalom', CAP[p.id].shalom) },
+  { key: 'shalom', label: 'Shalom y Olva (envío a despacho)', category: 'Tienda', description: 'En Negocio registras tus envíos a mano; en Corporativo creas tus guías desde el sistema con tu propia cuenta. Sujeto a la disponibilidad de cada courier: Shalom no ofrece una conexión oficial', getValue: (p) => conFuncion(p, 'tieneShalom', CAP[p.id].shalom) },
   ...TIENDA_AVANZADA.map((f): Row => ({
     key: f.key,
     label: f.label,
@@ -222,7 +222,7 @@ const ComparacionModulos = () => {
                 <div key={p.id} className="text-center">
                   <div className={`inline-flex flex-col items-center rounded-xl px-3 py-1.5 ${p.popular ? 'bg-gradient-to-br from-[#7b6af2] to-[#6c5ce7] text-white shadow-md shadow-[#6c5ce7]/25' : ''}`}>
                     <span className={`text-sm font-extrabold ${p.popular ? 'text-white' : 'text-slate-900'}`}>{p.name}</span>
-                    <span className={`text-[11px] ${p.popular ? 'text-white/80' : 'text-slate-400'}`}>S/ {p.monthly.toFixed(2)} + IGV/mes</span>
+                    <span className={`text-[11px] ${p.popular ? 'text-white/80' : 'text-slate-400'}`}>{p.aMedida ? 'A medida' : `S/ ${p.monthly.toFixed(2)} + IGV/mes`}</span>
                   </div>
                 </div>
               ))}

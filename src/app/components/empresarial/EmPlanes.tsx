@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { Check, ChevronRight } from 'lucide-react';
-import { EMPRESARIAL, INSTALACION, PLUS, waEmpresarial } from './datos';
+import { Calculator, Check, ChevronRight, ClipboardCheck, SlidersHorizontal, TrendingUp } from 'lucide-react';
+import { PLUS_A_MEDIDA } from '@/lib/public-pricing';
+import { EMPRESARIAL, INSTALACION, PLUS, waCotizar, waEmpresarial } from './datos';
 
 const planes = [
   {
@@ -30,6 +31,8 @@ const planes = [
   },
 ];
 
+const ICONOS_A_MEDIDA = [Calculator, ClipboardCheck, SlidersHorizontal, TrendingUp];
+
 const EmPlanes = () => (
   <section id="planes-empresariales" className="scroll-mt-24 bg-white px-4 py-20 sm:px-6 md:py-28 lg:px-8">
     <div className="mx-auto max-w-5xl">
@@ -58,16 +61,32 @@ const EmPlanes = () => (
             )}
             <h3 className="text-2xl font-extrabold">{p.nombre}</h3>
             <p className={`mt-1 text-sm ${p.destacado ? 'text-white/75' : 'text-slate-500'}`}>{p.lema}</p>
-            <p className="mt-7 flex items-baseline gap-1.5">
-              <span className="text-5xl font-extrabold tracking-tight">S/ {p.mensual.toFixed(2)}</span>
-              <span className={`text-sm font-semibold ${p.destacado ? 'text-white/70' : 'text-slate-400'}`}>+ IGV /mes</span>
-            </p>
-            <p className={`mt-1.5 text-xs font-semibold ${p.destacado ? 'text-white/80' : 'text-slate-600'}`}>
-              Primer pago: (S/ {p.mensual.toFixed(2)} + S/ {INSTALACION} de instalación, pago único) + IGV
-            </p>
-            <p className={`mt-0.5 text-xs ${p.destacado ? 'text-white/70' : 'text-slate-500'}`}>
-              Instalación gratis pagando el año
-            </p>
+            {p.mensual === null ? (
+              <>
+                <p className="mt-7 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-extrabold tracking-tight">A medida</span>
+                </p>
+                <p className={`mt-1.5 text-xs font-semibold ${p.destacado ? 'text-white/80' : 'text-slate-600'}`}>
+                  Precio según tu operación
+                </p>
+                <p className={`mt-0.5 text-xs ${p.destacado ? 'text-white/70' : 'text-slate-500'}`}>
+                  Te cotizamos según tus usuarios, sedes y lo que necesites
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-7 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-extrabold tracking-tight">S/ {p.mensual.toFixed(2)}</span>
+                  <span className={`text-sm font-semibold ${p.destacado ? 'text-white/70' : 'text-slate-400'}`}>+ IGV /mes</span>
+                </p>
+                <p className={`mt-1.5 text-xs font-semibold ${p.destacado ? 'text-white/80' : 'text-slate-600'}`}>
+                  Primer pago: (S/ {p.mensual.toFixed(2)} + S/ {INSTALACION} de instalación, pago único) + IGV
+                </p>
+                <p className={`mt-0.5 text-xs ${p.destacado ? 'text-white/70' : 'text-slate-500'}`}>
+                  Instalación gratis pagando el año
+                </p>
+              </>
+            )}
 
             <ul className="mt-8 flex-1 space-y-3.5">
               {p.incluye.map((i) => (
@@ -79,19 +98,42 @@ const EmPlanes = () => (
             </ul>
 
             <a
-              href={waEmpresarial(p.nombre)}
+              href={p.mensual === null ? waCotizar(p.nombre) : waEmpresarial(p.nombre)}
               target="_blank"
               rel="noopener noreferrer"
               className={`group mt-9 inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-[15px] font-semibold transition-all hover:scale-[1.02] ${
                 p.destacado ? 'bg-white text-[#4b3fbe]' : 'bg-[#6c5ce7] text-white shadow-lg shadow-[#6c5ce7]/25 hover:bg-[#5b4bd6]'
               }`}
             >
-              Quiero {p.nombre}
+              {p.mensual === null ? 'Solicitar cotización' : `Quiero ${p.nombre}`}
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
         ))}
       </div>
+      <div id="plus-a-medida" className="mt-10 scroll-mt-24 rounded-3xl border border-[#6c5ce7]/15 bg-[#f6f6fe] p-8 md:p-10">
+        <h3 className="text-xl font-extrabold tracking-tight text-slate-900 md:text-2xl">¿Por qué Empresarial Plus es a medida?</h3>
+        <p className="mt-2 max-w-2xl text-sm text-slate-500 md:text-base">
+          Es el plan sin límites de usuarios ni sedes, así que su precio depende del tamaño de tu empresa y de lo que vayas a usar.
+        </p>
+        <div className="mt-7 grid gap-6 sm:grid-cols-2">
+          {PLUS_A_MEDIDA.map(({ titulo, texto }, i) => {
+            const Icono = ICONOS_A_MEDIDA[i % ICONOS_A_MEDIDA.length];
+            return (
+              <div key={titulo} className="flex gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#6c5ce7] shadow-sm">
+                  <Icono size={20} />
+                </span>
+                <div>
+                  <p className="font-bold text-slate-900">{titulo}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-500">{texto}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <p className="mt-6 text-center text-sm text-slate-500">
         ¿Te falta un usuario o un local? Usuario adicional S/ 30 y sede adicional S/ 80 al mes + IGV.{' '}
         <Link href="/#comparacion" className="font-semibold text-[#6c5ce7] underline decoration-[#6c5ce7]/40 underline-offset-4">

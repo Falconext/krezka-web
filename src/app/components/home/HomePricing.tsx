@@ -201,7 +201,7 @@ const HomePricing = () => {
                           popular ? 'bg-white/20 text-white' : 'bg-[#ece9fd] text-[#6c5ce7]'
                         }`}
                       >
-                        Ahorra {off}%
+                        {plan.aMedida ? plan.badge : `Ahorra ${off}%`}
                       </span>
                     </div>
                     <p className={`mt-0.5 text-[13px] ${popular ? 'text-white/70' : 'text-slate-400'}`}>{plan.utility}</p>
@@ -229,24 +229,44 @@ const HomePricing = () => {
                 <div className="flex-1" />
 
                 {/* precio */}
-                <div className="mt-8 flex items-baseline gap-1">
-                  <span className={`text-xl font-bold ${popular ? 'text-white/80' : 'text-slate-500'}`}>S/</span>
-                  <span className={`text-5xl font-extrabold tracking-tight ${popular ? 'text-white' : 'text-slate-900'}`}>
-                    {price.toFixed(2)}
-                  </span>
-                  <span className={`text-xs font-semibold ${popular ? 'text-white/70' : 'text-slate-400'}`}>+ IGV</span>
-                  <span className={`text-sm font-semibold ${popular ? 'text-white/70' : 'text-slate-400'}`}>/mes</span>
-                </div>
-                <p className={`mt-1 text-[12px] ${popular ? 'text-white/60' : 'text-slate-400'}`}>
-                  {periodo === 'mensual'
-                    ? 'Facturación mensual'
-                    : `Pagas S/ ${total.toFixed(2)} + IGV ${PERIODOS[periodo].cada}`}
-                </p>
-                <p className={`mt-0.5 text-[12px] font-semibold ${popular ? 'text-white/80' : 'text-slate-600'}`}>
-                  {periodo === 'anual'
-                    ? 'Instalación gratis pagando el año'
-                    : `Primer pago: (S/ ${(periodo === 'mensual' ? price : total).toFixed(2)} + S/ 50 de instalación, pago único) + IGV`}
-                </p>
+                {plan.aMedida ? (
+                  <>
+                    <div className="mt-8 flex items-baseline gap-1">
+                      <span className={`text-5xl font-extrabold tracking-tight ${popular ? 'text-white' : 'text-slate-900'}`}>A medida</span>
+                    </div>
+                    <p className={`mt-1 text-[12px] ${popular ? 'text-white/60' : 'text-slate-400'}`}>Precio según tu operación</p>
+                    <p className={`mt-0.5 text-[12px] font-semibold ${popular ? 'text-white/80' : 'text-slate-600'}`}>
+                      Te cotizamos según tus usuarios, sedes y lo que necesites
+                    </p>
+                    <a
+                      href="/empresarial#plus-a-medida"
+                      className={`mt-1 text-[12px] font-semibold underline underline-offset-2 ${popular ? 'text-white/80' : 'text-[#6c5ce7]'}`}
+                    >
+                      ¿Por qué es a medida?
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <div className="mt-8 flex items-baseline gap-1">
+                      <span className={`text-xl font-bold ${popular ? 'text-white/80' : 'text-slate-500'}`}>S/</span>
+                      <span className={`text-5xl font-extrabold tracking-tight ${popular ? 'text-white' : 'text-slate-900'}`}>
+                        {price.toFixed(2)}
+                      </span>
+                      <span className={`text-xs font-semibold ${popular ? 'text-white/70' : 'text-slate-400'}`}>+ IGV</span>
+                      <span className={`text-sm font-semibold ${popular ? 'text-white/70' : 'text-slate-400'}`}>/mes</span>
+                    </div>
+                    <p className={`mt-1 text-[12px] ${popular ? 'text-white/60' : 'text-slate-400'}`}>
+                      {periodo === 'mensual'
+                        ? 'Facturación mensual'
+                        : `Pagas S/ ${total.toFixed(2)} + IGV ${PERIODOS[periodo].cada}`}
+                    </p>
+                    <p className={`mt-0.5 text-[12px] font-semibold ${popular ? 'text-white/80' : 'text-slate-600'}`}>
+                      {periodo === 'anual'
+                        ? 'Instalación gratis pagando el año'
+                        : `Primer pago: (S/ ${(periodo === 'mensual' ? price : total).toFixed(2)} + S/ 50 de instalación, pago único) + IGV`}
+                    </p>
+                  </>
+                )}
 
                 {/* CTA */}
                 <a
@@ -259,7 +279,7 @@ const HomePricing = () => {
                       : 'border-slate-200 bg-white text-slate-900 hover:border-[#6c5ce7]/40 hover:text-[#6c5ce7]'
                   }`}
                 >
-                  Comenzar ahora
+                  {plan.aMedida ? 'Solicitar cotización' : 'Comenzar ahora'}
                 </a>
               </article>
             );
