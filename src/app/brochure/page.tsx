@@ -1,7 +1,7 @@
 'use client';
 import { CheckCircle2, XCircle, Globe, Mail, MessageCircle, Printer, Zap, Search, Rocket, Clock, Laptop, Award, Star, FileText, Package, BarChart3, Sparkles, TrendingUp, Info, BookText, type LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { fetchPublicPlansClient, IA_VENTAS_ADDON_TEXTO, mergePricingPlans, PLUS_A_MEDIDA, PRICING_BASE_PLANS, PRICING_PLANES_EMPRESARIALES, type PricingBasePlan } from "@/lib/public-pricing";
+import { fetchPublicPlansClient, IA_VENTAS_ADDON_TEXTO, AVISO_SHALOM, AVISO_SHALOM_RESPALDO, mergePricingPlans, PLUS_A_MEDIDA, PRICING_BASE_PLANS, PRICING_PLANES_EMPRESARIALES, type PricingBasePlan } from "@/lib/public-pricing";
 import AvisoAlzaPrecios from "@/app/components/AvisoAlzaPrecios";
 import { useEffect, useMemo, useState } from "react";
 
@@ -770,7 +770,7 @@ export default function BrochurePage() {
               { label: "FEFO/FIFO y vencimientos", vals: [false, false, true] },
               { label: "Traslados entre sucursales", vals: [false, true, true] },
               { label: "Reservas y producción (recetas/BOM)", vals: [false, false, true] },
-              { label: "Shalom y Olva (Negocio manual, Corporativo automático)", vals: [false, true, true] },
+              { label: "Shalom y Olva (Negocio manual, Corporativo automático) *", vals: [false, true, true] },
               { category: "Crecimiento, finanzas y soporte" },
               { label: "Dashboard gerencial (KPIs)", vals: [false, true, true] },
               { label: "SIRE (Libros Ventas / Compras)", vals: [false, true, true] },
@@ -796,6 +796,10 @@ export default function BrochurePage() {
               )
             ))}
           </div>
+
+          <p className="text-[8.5px] leading-snug text-gray-500">
+            <strong className="text-gray-700">* Sobre Shalom:</strong> {AVISO_SHALOM} {AVISO_SHALOM_RESPALDO}
+          </p>
 
           <div className="flex items-center gap-3 bg-indigo-50 border border-indigo-100 rounded-xl px-5 py-3">
             <MessageCircle size={18} className="text-indigo-600 shrink-0" />

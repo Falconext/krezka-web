@@ -51,6 +51,16 @@ export type PricingBasePlan = {
   features?: Record<string, boolean>;
 };
 
+/**
+ * Cómo es de verdad la integración con Shalom (portada, comparación y brochure).
+ * Shalom no ofrece una conexión oficial: no se promete disponibilidad que no depende de Krezka.
+ */
+export const AVISO_SHALOM =
+  "Shalom no ofrece una conexión oficial para sistemas como Krezka. Las guías se crean con tu propia cuenta de Shalom Pro a través de un proveedor externo, así que el servicio depende de la disponibilidad de Shalom: cuando ellos cambian o restringen el acceso, crear guías desde Krezka puede pausarse por horas o días.";
+
+export const AVISO_SHALOM_RESPALDO =
+  "Si eso pasa, tu venta y tu despacho quedan guardados, la guía se reintenta sola y te avisamos cuando sale. Si es urgente, la generas en la web de Shalom y registras el número de orden en Krezka.";
+
 export const PRICING_BASE_PLANS: PricingBasePlan[] = [
   {
     id: "plan-emprendedor",
@@ -153,7 +163,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
       "7 usuarios y hasta 3 sedes",
       "Kardex avanzado FEFO/FIFO con vencimientos y traslados entre sucursales",
       "Reviews y reseñas web con moderación",
-      "Shalom y Olva 100% automático: creas tus guías desde el sistema, sin registrar nada a mano y sin entrar a la web de Shalom ni de Olva",
+      "Shalom y Olva: creas tus guías desde el sistema con tu propia cuenta, sin registrar nada a mano (sujeto a la disponibilidad de cada courier)",
       "Contabilidad y dashboard financiero con rentabilidad exacta",
       "Asesor personal dedicado",
     ],
