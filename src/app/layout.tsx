@@ -105,11 +105,6 @@ export default function RootLayout({
       "priceCurrency": "PEN",
       "description": "Prueba gratis disponible"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "ratingCount": "150"
-    },
     "description": `Sistema de facturación electrónica SUNAT para PYMES en Perú. Emite boletas, facturas y controla tu inventario.`,
     "url": BRAND.website,
     "logo": `${BRAND.website}${BRAND.logo}`,
