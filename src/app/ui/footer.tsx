@@ -14,7 +14,7 @@ const producto = [
   { label: 'Tienda Virtual', href: '/#tour' },
   { label: 'IA de Ventas', href: '/ventas-ia' },
   { label: 'Tienda + POS', href: '/empresarial' },
-  { label: 'Envíos Shalom', href: '/#tour' },
+  { label: 'Envíos Shalom y Olva', href: '/envios-shalom-olva' },
 ];
 
 const krezka = [

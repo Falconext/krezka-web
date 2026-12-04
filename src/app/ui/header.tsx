@@ -43,6 +43,11 @@ const NAV_GROUPS: NavGroup[] = [
     href: '/empresarial',
   },
   {
+    label: 'Envíos',
+    direct: true,
+    href: '/envios-shalom-olva',
+  },
+  {
     label: 'Precios',
     direct: true,
     href: '/#planes',
