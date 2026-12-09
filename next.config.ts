@@ -26,7 +26,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // /planes era una tabla vieja con precios de 2025; los planes viven en la portada.
   async redirects() {
-    return [{ source: "/planes", destination: "/#planes", permanent: true }];
+    return [
+      { source: "/planes", destination: "/#planes", permanent: true },
+      // Cotizador viejo: planes que ya no existen y ticketera, que no se ofrece.
+      { source: "/cotizar", destination: "/#planes", permanent: true },
+    ];
   },
 };
 
