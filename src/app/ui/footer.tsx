@@ -15,6 +15,8 @@ const producto = [
   { label: 'IA de Ventas', href: '/ventas-ia' },
   { label: 'Tienda + POS', href: '/empresarial' },
   { label: 'Envíos Shalom y Olva', href: '/envios-shalom-olva' },
+  { label: 'App para Android', href: 'https://play.google.com/store/apps/details?id=com.krezka.mype' },
+  { label: 'App para iPhone', href: 'https://apps.apple.com/pe/app/krezka/id6804030452' },
 ];
 
 const krezka = [
@@ -71,7 +73,7 @@ const Footer = () => {
             <ul className="mt-4 space-y-2.5">
               {producto.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-sm text-white/70 transition-colors hover:text-white">
+                  <a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-sm text-white/70 transition-colors hover:text-white">
                     {l.label}
                   </a>
                 </li>

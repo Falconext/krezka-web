@@ -2,12 +2,12 @@ import { Boxes, Building, Calculator, MessageCircleHeart, MonitorSmartphone, Rec
 
 const items = [
   { Icon: ReceiptText, titulo: 'Facturación SUNAT', texto: 'Boletas, facturas, notas y guías de remisión, ilimitadas.' },
-  { Icon: MonitorSmartphone, titulo: 'Punto de venta', texto: 'Vende en tu local con caja, ticketera y código de barras.' },
+  { Icon: MonitorSmartphone, titulo: 'Punto de venta', texto: 'Vende en tu local con caja y código de barras.' },
   { Icon: Boxes, titulo: 'Inventario y kardex', texto: 'Un solo stock para la tienda y el local, con lotes y vencimientos.' },
   { Icon: Building, titulo: 'Varias sedes', texto: 'Traslados entre sucursales y reportes por sede.' },
   { Icon: Truck, titulo: 'Envíos', texto: 'Shalom, Olva y reparto propio con seguimiento.' },
   { Icon: Calculator, titulo: 'Contabilidad y SIRE', texto: 'Libros electrónicos y rentabilidad real de cada venta.' },
-  { Icon: Store, titulo: 'Tienda con tu dominio', texto: 'Plantillas por rubro, banners, galería y tu propia marca.' },
+  { Icon: Store, titulo: 'Tienda con tu marca', texto: 'Plantillas por rubro, banners y galería. Tu propio dominio: S/ 150 adicional.' },
   { Icon: MessageCircleHeart, titulo: 'IA de Ventas', texto: 'Un vendedor con IA en tu WhatsApp, como complemento.' },
 ];
 

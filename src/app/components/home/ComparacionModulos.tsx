@@ -19,13 +19,11 @@ type Capability = {
   compras: boolean;
   caja: boolean;
   gastos: boolean;
-  ticketera: boolean;
   cotizaciones: boolean;
   reservas: boolean;
   tienda: 'none' | 'addon' | 'included';
   banners: boolean;
   galeria: boolean;
-  culqi: boolean;
   shalom: boolean;
   reportesGerenciales: boolean;
   sire: boolean;
@@ -40,22 +38,22 @@ type Capability = {
 const CAP: Record<string, Capability> = {
   'plan-emprendedor': {
     guiaRemision: true, kardexDashboard: false, traslados: false, combos: true, lotesBarcodes: false,
-    compras: true, caja: true, gastos: false, ticketera: false, cotizaciones: true, reservas: false,
-    tienda: 'none', banners: false, galeria: false, culqi: false, shalom: false,
+    compras: true, caja: true, gastos: false, cotizaciones: true, reservas: false,
+    tienda: 'none', banners: false, galeria: false, shalom: false,
     reportesGerenciales: false, sire: false, finanzas: false, produccion: false, roles: true,
     whatsapp: false, gemini: false, soporte: 'standard',
   },
   'plan-negocio': {
     guiaRemision: true, kardexDashboard: true, traslados: true, combos: true, lotesBarcodes: true,
-    compras: true, caja: true, gastos: true, ticketera: true, cotizaciones: true, reservas: false,
-    tienda: 'included', banners: true, galeria: true, culqi: false, shalom: true,
-    reportesGerenciales: true, sire: true, finanzas: false, produccion: false, roles: true,
+    compras: true, caja: true, gastos: true, cotizaciones: true, reservas: false,
+    tienda: 'included', banners: true, galeria: true, shalom: true,
+    reportesGerenciales: true, sire: true, finanzas: true, produccion: false, roles: true,
     whatsapp: true, gemini: false, soporte: 'priority',
   },
   'plan-corporativo': {
     guiaRemision: true, kardexDashboard: true, traslados: true, combos: true, lotesBarcodes: true,
-    compras: true, caja: true, gastos: true, ticketera: true, cotizaciones: true, reservas: true,
-    tienda: 'included', banners: true, galeria: true, culqi: true, shalom: true,
+    compras: true, caja: true, gastos: true, cotizaciones: true, reservas: true,
+    tienda: 'included', banners: true, galeria: true, shalom: true,
     reportesGerenciales: true, sire: true, finanzas: true, produccion: false, roles: true,
     whatsapp: true, gemini: true, soporte: 'dedicated',
   },
@@ -123,7 +121,7 @@ const ROWS: Row[] = [
   },
   { key: 'banners', label: 'Banners promocionales', category: 'Tienda', getValue: (p) => conFuncion(p, 'tieneBanners', CAP[p.id].banners) },
   { key: 'galeria', label: 'Galería de imágenes por producto', category: 'Tienda', getValue: (p) => conFuncion(p, 'tieneGaleria', CAP[p.id].galeria) },
-  { key: 'shalom', label: 'Shalom y Olva (envío a despacho)', category: 'Tienda', description: 'En Negocio registras tus envíos a mano; en Corporativo creas tus guías desde el sistema con tu propia cuenta. Sujeto a la disponibilidad de cada courier: Shalom no ofrece una conexión oficial', getValue: (p) => conFuncion(p, 'tieneShalom', CAP[p.id].shalom) },
+  { key: 'shalom', label: 'Shalom y Olva (envío a despacho)', category: 'Tienda', description: 'En Negocio el seguimiento de tus envíos se actualiza solo; en Corporativo además creas tus guías desde el sistema con tu propia cuenta. Sujeto a la disponibilidad de cada courier: Shalom no ofrece una conexión oficial', getValue: (p) => conFuncion(p, 'tieneShalom', CAP[p.id].shalom) },
   ...TIENDA_AVANZADA.map((f): Row => ({
     key: f.key,
     label: f.label,

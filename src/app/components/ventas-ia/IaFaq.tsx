@@ -7,7 +7,7 @@ import { BRAND } from '@/lib/branding';
 const faqs = [
   {
     q: '¿Uso mi mismo número de WhatsApp?',
-    a: 'Sí. La IA atiende desde tu número y con el nombre de tu negocio. Te ayudamos a conectarlo con la API oficial de WhatsApp de Meta.',
+    a: 'Sí. La IA atiende desde tu número y con el nombre de tu negocio. Te ayudamos a conectarlo con la API oficial de WhatsApp por intermedio de Krezka, proveedor de tecnología aprobado por Meta.',
   },
   {
     q: '¿Qué pasa si la IA no sabe algo?',
