@@ -7,7 +7,7 @@ const items = [
   { Icon: Building, titulo: 'Varias sedes', texto: 'Traslados entre sucursales y reportes por sede.' },
   { Icon: Truck, titulo: 'Envíos', texto: 'Shalom, Olva y reparto propio con seguimiento.' },
   { Icon: Calculator, titulo: 'Contabilidad y SIRE', texto: 'Libros electrónicos y rentabilidad real de cada venta.' },
-  { Icon: Store, titulo: 'Tienda con tu marca', texto: 'Plantillas por rubro, banners y galería. Tu propio dominio: S/ 150 adicional.' },
+  { Icon: Store, titulo: 'Tienda con tu marca', texto: 'Plantillas por rubro, banners y galería. Tu propio dominio, gratis.' },
   { Icon: MessageCircleHeart, titulo: 'IA de Ventas', texto: 'Un vendedor con IA en tu WhatsApp, como complemento.' },
 ];
 

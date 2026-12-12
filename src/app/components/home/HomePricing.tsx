@@ -11,6 +11,8 @@ import {
   mergePricingPlans,
   PERIODO_CLAVES,
   PERIODOS,
+  DOMINIO_PROPIO,
+  dominioPropioWhatsappLink,
   PRICING_TODOS_LOS_PLANES,
   totalPeriodo,
   type PeriodoClave,
@@ -322,6 +324,17 @@ const HomePricing = () => {
 
         <p className="mt-8 text-center text-sm text-slate-500">
           ¿Te falta un usuario o un local? Súmalos a cualquier plan: usuario adicional S/ 30 y sede adicional S/ 80 al mes + IGV.
+        </p>
+        <p className="mt-2 text-center text-sm text-slate-500">
+          {DOMINIO_PROPIO.texto}{' '}
+          <a
+            href={dominioPropioWhatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#6c5ce7] underline decoration-[#6c5ce7]/40 underline-offset-4 hover:text-[#4b3fbe]"
+          >
+            Escríbele al {DOMINIO_PROPIO.asesorTexto}
+          </a>
         </p>
 
         {/* La IA de Ventas no va dentro de ningún plan: se cobra aparte y se suma a cualquiera. */}

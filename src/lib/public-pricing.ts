@@ -61,6 +61,22 @@ export const AVISO_SHALOM =
 export const AVISO_SHALOM_RESPALDO =
   "Si eso pasa, tu venta y tu despacho quedan guardados, la guía se reintenta sola y te avisamos cuando sale. Si es urgente, la generas en la web de Shalom y registras el número de orden en Krezka.";
 
+/**
+ * Dominio propio de la tienda (mitienda.com). Lo vincula el asesor: el cliente
+ * no puede hacerlo solo. Precio por plan; Emprendedor no tiene tienda.
+ */
+export const DOMINIO_PROPIO = {
+  asesorWhatsapp: "51991065217",
+  asesorTexto: "991 065 217",
+  texto:
+    "Tu tienda en tu propio dominio (mitienda.com): S/ 300 en Negocio, S/ 150 en Corporativo y gratis en Empresarial y Empresarial Plus. Lo vincula tu asesor.",
+};
+
+export const dominioPropioWhatsappLink = () =>
+  `https://wa.me/${DOMINIO_PROPIO.asesorWhatsapp}?text=${encodeURIComponent(
+    "Hola, quiero vincular mi propio dominio a mi tienda Krezka."
+  )}`;
+
 export const PRICING_BASE_PLANS: PricingBasePlan[] = [
   {
     id: "plan-emprendedor",
@@ -128,6 +144,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
       "SIRE: tus compras de SUNAT sin digitarlas, listas para tu contador",
       "Contabilidad y análisis financiero: ganancias y rentabilidad de tu negocio",
       "Shalom y Olva: registras el N° de orden y el seguimiento se actualiza solo",
+      "Tu propio dominio para la tienda: S/ 300 adicional",
     ],
     modules: [
       "Tienda virtual: +50 diseños",
@@ -167,6 +184,7 @@ export const PRICING_BASE_PLANS: PricingBasePlan[] = [
       "Reviews y reseñas web con moderación",
       "Shalom y Olva: creas tus guías desde el sistema con tu propia cuenta, sin registrar nada a mano (sujeto a la disponibilidad de cada courier)",
       "Asesor personal dedicado",
+      "Tu propio dominio para la tienda: S/ 150 adicional",
     ],
     modules: [
       "Multi-sede",
@@ -204,6 +222,7 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
       "Cuenta del cliente y popup que capta contactos",
       "Portada a tu medida, preventa y analítica de conversión",
       "10 usuarios y hasta 5 sedes",
+      "Tu propio dominio para la tienda, gratis",
     ],
     modules: ["Promociones", "Carritos", "Cupones", "Analítica", "Multi-sede"],
     usersLabel: "10 usuarios",
@@ -232,6 +251,7 @@ export const PRICING_PLANES_EMPRESARIALES: PricingBasePlan[] = [
       "Devoluciones y cambios, idiomas y monedas, productos digitales",
       "Pago con tarjeta en tu tienda y módulo de producción",
       "Usuarios y sedes ilimitados",
+      "Tu propio dominio para la tienda, gratis",
     ],
     modules: ["B2B", "Fidelización", "Gift cards", "Producción", "Multi-sede"],
     usersLabel: "Ilimitados",
