@@ -3,7 +3,7 @@ import { CircleHelp } from 'lucide-react';
 const preguntas = [
   {
     p: '¿Puedo pasar mi tienda de Shopify a Krezka?',
-    r: 'Sí. Te ayudamos a cargar tus productos, categorías y fotos. La instalación de S/ 50 + IGV es un solo pago, y es gratis si pagas el plan anual. Si quieres usar tu propio dominio (mitienda.com), vincularlo cuesta S/ 150 adicional.',
+    r: 'Sí. Te ayudamos a cargar tus productos, categorías y fotos. La instalación de S/ 50 + IGV es un solo pago, y es gratis si pagas el plan anual. Tu propio dominio (mitienda.com) viene gratis en Empresarial y Plus: lo vincula tu asesor.',
   },
   {
     p: '¿Krezka cobra comisión por venta?',
